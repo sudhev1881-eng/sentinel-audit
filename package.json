@@ -1,0 +1,26 @@
+{
+  "name": "sentinel-audit",
+  "private": true,
+  "scripts": {
+    "dev": "corepack pnpm --filter @sentinel/web dev",
+    "build": "corepack pnpm build:packages",
+    "build:packages": "corepack pnpm -r --filter \"./packages/**\" build",
+    "lint": "corepack pnpm -r lint",
+    "worker": "corepack pnpm --filter @sentinel/worker dev",
+    "cli": "corepack pnpm --filter @sentinel/cli dev",
+    "db:push": "cross-env SENTINEL_USE_SQLITE=true corepack pnpm --filter @sentinel/db exec drizzle-kit push",
+    "db:init": "cross-env SENTINEL_USE_SQLITE=true corepack pnpm --filter @sentinel/db init",
+    "setup": "corepack pnpm install && corepack pnpm build:packages",
+    "start": "corepack pnpm setup && corepack pnpm dev"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "cross-env": "^7.0.3",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

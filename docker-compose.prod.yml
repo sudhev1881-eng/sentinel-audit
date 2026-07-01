@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SENTINEL_USE_SQLITE: "true"
+      DATABASE_URL: file:/data/sentinel.db
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-in-production}
+    volumes:
+      - sentinel_data:/data
+      - sentinel_uploads:/app/data/uploads
+    restart: unless-stopped
+
+volumes:
+  sentinel_data:
+  sentinel_uploads:

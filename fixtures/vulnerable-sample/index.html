@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vulnerable Sample Page</title>
+  <script src="http://cdn.example.com/lib.js"></script>
+</head>
+<body>
+  <a href="javascript:alert(1)" onclick="doEvil()">Click me</a>
+  <a href="https://safe.com" target="_blank">External</a>
+  <form method="get" action="/login">
+    <input type="password" name="pwd" />
+  </form>
+  <script>
+    document.getElementById("x").innerHTML = location.hash;
+    document.write("<p>injected</p>");
+  </script>
+</body>
+</html>

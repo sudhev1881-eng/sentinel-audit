@@ -1,0 +1,11 @@
+.dockerignore
+node_modules
+.next
+.turbo
+dist
+data
+.git
+.env
+.env.local
+*.md
+.agents
